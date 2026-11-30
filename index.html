@@ -1,418 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JSA</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
-
+    <link rel="icon" href="images/Top-logo.jpg">
 </head>
+
 <body>
-    
-        <!-- TOP NAVIGATION BAR -->
+
+    <!-- TOP NAVIGATION BAR -->
     <header class="top-nav">
-       <div class="nav-logo"></div>
+        <div class="nav-logo"></div>
 
         <div class="nav-text">
-            <h1>JUSTICE STUDENT'S ASSIST</h1>
+            <h1>JUSTICE STUDENT'S ASSIST (JSA)</h1>
             <span>UNIVERSITY OF NIGERIA NSUKKA</span>
         </div>
 
-      <!-- TOP BUTTON-->
-      <button class="nav-toggle-btn" id="menuToggleBtn" aria-label="Toggle Menu">
-        <i class="bi bi-list"></i>
-      </button>
-    </div>
+        <!-- TOP BUTTON -->
+        <button class="nav-toggle-btn" id="menuToggleBtn" aria-label="Toggle Menu">
+            <i class="bi bi-list"></i>
+        </button>
 
-    <!-- Top-Right Dropdown Menu Drawer -->
-    <nav class="nav-menu-drawer" id="navMenuDrawer">
-      <a href="#news" class="nav-link">
-        <i class="bi bi-newspaper"></i> Campus News
-      </a>
-      <a href="#timetable" class="nav-link">
-        <i class="bi bi-table"></i> Smart Table
-      </a>
-      <a href="#gallery" class="nav-link">
-        <i class="bi bi-image"></i></i> School Gallery
-      </a>
-      <a href="#business" class="nav-link">
-        <i class="bi bi-bag-fill"></i> Student's Business
-      </a>
-      
-      <div class="drawer-divider"></div>
+        <!-- Top-Right Dropdown Menu Drawer -->
+        <nav class="nav-menu-drawer" id="navMenuDrawer">
+            <a href="#news" class="nav-link">
+                <i class="bi bi-newspaper"></i> Campus News
+            </a>
+            <a href="#business" class="nav-link">
+                <i class="bi bi-bag-fill"></i> Student's Business
+            </a>
+            <a href="#student-aid" class="nav-link">
+                <i class="bi bi-book-half"></i> Student Aid
+            </a>
+            <a href="#admin" class="nav-link" id="adminNavLink">
+                <i class="bi bi-shield-lock-fill"></i> Admin Portal
+            </a>
 
-      <button class="drawer-logout-btn" id="drawerAuthBtn">
-        <i class="bi bi-x-circle-fill"></i> Logout
-      </button>
+            <div class="drawer-divider"></div>
 
-    </nav>
+            <button class="drawer-logout-btn" id="drawerAuthBtn" style="display: none;">
+                <i class="bi bi-x-circle-fill"></i> Logout
+            </button>
+        </nav>
     </header>
 
     <!-- MAIN SECTIONS -->
-
     <main class="main-content">
 
         <!-- NEWS SECTION -->
         <section id="news" class="portal-section">
             <div class="section-header">
                 <h1>UNN Campus News</h1>
-                <p>Latest announcements, news and academic updates.</p>
-            </div>
+                <p>Latest news, announcements and academic updates.</p>
 
-         <div class="news-grid">
-
-            <article class="news-card">
-                    <a href="Campus News/Main-gate.jpg" target="_blank"><img src="Campus News/Main-gate.jpg" alt="News Image"></a>
-                <div class="news-body">
-                    <h3>UNN Re-beautification on it's Main Gate </h3>
-                    <p>The University of Nigeria Nsukka has officially Renovated it's first gate in the 2026/2027...</p>
+                <!-- SEARCH BUTTON -->
+                <div class="gallery-search-wrapper">
+                    <form class="gallery-search-box" id="newsSearchForm">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" id="newsSearchInput" placeholder="Search...">
+                        <button type="button" class="clear-search-btn" id="clearNewsSearch" title="Clear Search">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                        <button type="submit" class="btn btn-primary search-submit-btn">Search</button>
+                    </form>
                 </div>
-            </article>
-
-
-      <article class="news-card">
-        <div class="pdf-container">
-          <div class="pdf-placeholder">
-            <i class="bi bi-file-earmark-pdf-fill"></i>
-            <span>2026/2027 Primary Admission List (PDF)</span>
+                <p id="newsEmptyMsg" class="smart-empty-msg" style="display: none;">No matching campus news found.</p>
             </div>
-          <div class="pdf-actions">
-             <a href="Campus News/2026.2027-Primary-Admission-list-for-upload.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                <i class="bi bi-box-arrow-up-right"></i> Open PDF
-             </a>
-             <a href="Campus News/2026.2027-Primary-Admission-list-for-upload.pdf" download class="btn btn-secondary btn-sm">
-                <i class="bi bi-download"></i> Download
-             </a>
-            </div>
-        </div>
 
-          <div class="news-body">
-              <h3>UNN releases it's 2026/2027 Admission List</h3>
-              <p>The University of Nigeria Nsukka has officially Release the admission list for 2026/2027...</p>
-          </div>
-      </article>
-
-      <article class="news-card">
-    <div class="video-container">
-        <video controls preload="metadata" poster="Campus News/IT.mp4">
-            <source src="Campus News/IT.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-    </div>
-
-    <div class="news-body">
-        <h3>UNN Campus Video Update</h3>
-        <p>Watch the latest highlights from the University of Nigeria, Nsukka...</p>
-    </div>
-</article>
-       
-         </div>
+            <div class="news-grid"></div>
         </section>
 
-        <!-- SCHOOL GALLERY -->
-
-        <section id="gallery" class="portal-section">
+        <!-- STUDENT BUSINESS -->
+        <section id="business" class="portal-section">
             <div class="section-header">
-                <h1>School Gallery</h1>
-                <p>Explore UNN Campus life and historic moments with Justice Student's Assist</p>
+                <h1>Student's Business</h1>
+                <p style="color: #94A3B8;">Showcasing student enterprises, products, and creative brands in UNN.</p>
+                <p>Note: For any Student interested on uploading their Businesses to JSA, kindly contact <a href="https://wa.me/2349068890217" target="_blank" class="contact"><i class="bi bi-whatsapp"></i> +234 906 889 0217</a> for your Business Uploads</p>
             </div>
 
-            <!-- SEARCH BAR -->
-
+            <!-- SEARCH BUTTON -->
             <div class="gallery-search-wrapper">
-              <form action="" class="gallery-search-box" id="gallerySearchForm">
-
-                <i class="bi bi-search search-icon"></i>
-
-                <input type="text" id="gallerySearchInput" placeholder="Search for places (e.g Department of Computer Science)">
-                
-                <button type="button" id="clearGallerySearch" class="clear-search-btn" title="Clear Search">
-                  <i class="bi bi-x-circle"></i>
-                </button>
-
-                <button type="submit" id="gallerySearchBtn" class="btn btn-primary search-submit-btn">
-                  Search
-                </button>
-              </form>
+                <form class="gallery-search-box" id="businessSearchForm">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" id="businessSearchInput" placeholder="Search businesses, brandings, fashions...">
+                    <button type="button" class="clear-search-btn" id="clearBusinessSearch" title="Clear Search">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+                    <button type="submit" class="btn btn-primary search-submit-btn">Search</button>
+                </form>
             </div>
-            
-            <!-- FOR AN EMPTY SEARCH -->
-             <div id="galleryEmptyState" class="empty-search-state" style="display: none;">
-              <i class="bi bi-geo-alt-fill"></i>
-              <h3>So so sorry, No matching location found</h3>
-              <p>Please try searching some place else, thank you very much!</p>
-              <button type="button" id="resetGalleryBtn" class="btn btn-secondary">Show All Locations</button>
-              
-             </div>
+            <p id="businessEmptyMsg" class="smart-empty-msg" style="display: none;">No matching student business found.</p>
 
-             <!-- PICTURES GALLERY -->
-
-            <div class="gallery-grid" id="galleryGrid">
-                <div class="gallery-item" data-title="UNN Main Gate First Gate Main Gate">
-                    <a href="School Gallery/Gate1.jpg" target="_blank"><img src="School Gallery/Gate1.jpg" alt="UNN Main Gate"></a>
-                    <div class="gallery-caption">UNN Main Gate</div>
-                </div>
-
-                <div class="gallery-item" data-title="UNN Library Nnamdi Azikiwe Library">
-                    <a href="School Gallery/L-main.png" target="_blank"><img src="School Gallery/L-main.png" alt="UNN Library"></a>
-                    <div class="gallery-caption">UNN Library</div>
-                </div>
-
-                <div class="gallery-item" data-title="VC Building Vice Chancellor office">
-                    <a href="School Gallery/vc-f.jpeg" target="_blank"><img src="School Gallery/vc-f.jpeg" alt="VC Office"></a>
-                    <div class="gallery-caption">VC Building</div>
-                </div>
-
-                <div class="gallery-item" data-title="GS Building">
-                    <a href="School Gallery/g-front.jpg" target="_blank"><img src="School Gallery/g-front.jpg" alt="GS Building"></a>
-                    <div class="gallery-caption">School of General Studies (GS Building)</div>
-                </div>
-
-                <div class="gallery-item" data-title="St. Peter's Chaplaincy Church">
-                    <a href="School Gallery/st-peters.jpg" target="_blank"><img src="School Gallery/st-peters.jpg" alt="UNN Main Gate"></a>
-                    <div class="gallery-caption">St. Peter's Chaplaincy UNN</div>
-                </div>
-
-                <div class="gallery-item" data-title="UNN Mosque Central Mosque">
-                    <a href="School Gallery/mosque.jpg" target="_blank"><img src="School Gallery/mosque.jpg" alt="UNN Mosque"></a>
-                    <div class="gallery-caption">UNN Mosque</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-
-                <div class="gallery-item">
-                    <a href="" target="_blank"><img src="" alt=""></a>
-                    <div class="gallery-caption">UNN</div>
-                </div>
-                
-            </div>
-
+            <div class="business-grid"></div>
         </section>
 
-        
+        <!-- STUDENT AID SECTION -->
+        <section id="student-aid" class="portal-section">
+            <div class="section-header">
+                <h1>Student Aid</h1>
+                <p>Need a textbook from the bookshop? Request it here and repay within <strong>1 month</strong> (weekly or monthly) with a flat <strong>₦1,000</strong> installment fee.</p>
+            </div>
 
-    <!-- STUDENT BUSINESS -->
-         
-    <section id="business" class="portal-section">
-        <div class="section-header">
-            <h1>Student's Business</h1>
-            <p style="color: #94A3B8;">Showcasing student enterprises, products, and creative brands in UNN.</p>
-            <p>Note: For any Student interested on uploading their Businesses to JSA, kindly contact<a href="https://wa.me/2349068890217" target="_blank" class="contact"> <i class="bi bi-whatsapp"></i> +234 906 889 0217</a> for your Business Uploads</p>
-        </div>
-
-        <div class="business-grid">
-
-            <!-- Business1 -->
-            <div class="business-card">
-                <div class="business-img-wrapper">
-                  <a href="Student Business/Justice Ad logo.jpg" target="_blank"><img src="Student Business/Justice Ad logo.jpg" alt="Justice Ad Graphix"></a>
-                    <span class="business-badge">Design & Branding</span>
-                </div>
-                <div class="business-body">
-                    <h3>Justice Ad Graphix</h3>
-                    <p>Your sure plug for professional graphic design, logo branding, packaging labels, and flyers.</p>
-                    <div class="business-contact-info">
-                        <i class="bi bi-telephone-fill"></i> <span>+234 906 889 0217</span>
+            <!-- BOOKSHOP TEXTBOOKS (Edit images & prices directly in HTML) -->
+            <div class="aid-grid">
+                <div class="business-card aid-book-card" data-title="MTH 111 Elementary Mathematics" data-price="5000">
+                    <div class="business-img-wrapper">
+                        <a href="Student Aid/20261128_140241.jpg"><img src="Student Aid/20261128_140241.jpg" alt="MTH 111 Textbook"></a>
+                        <span class="business-badge">Bookshop: ₦5,000</span>
                     </div>
-                    <div class="business-actions">
-                        <a href="https://wa.me/2349068890217" target="_blank" class="btn btn-primary btn-sm">
-                            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
-                        </a>
+                    <div class="business-body">
+                        <h3>MTH 111: Elementary Mathematics</h3>
+                        <p>Installment Total: <strong>₦6,000</strong> (within 1 month — weekly or monthly).</p>
+                        <div class="aid-plan-row">
+                            <select class="smart-input aid-plan-select">
+                                <option value="Weekly (Within 1 Month)">Weekly (Within 1 Month)</option>
+                                <option value="Monthly (Within 1 Month)">Monthly (Within 1 Month)</option>
+                            </select>
+                        </div>
+                        <div class="business-actions">
+                            <a href="https://wa.me/2349068890217?text=Hello%20JSA%20Admin,%20I%20want%20to%20request%20MTH%20111%20Elementary%20Mathematics%20via%20Student%20Aid.%20Bookshop:%20%E2%82%A65,000%20|%20Total%20Installment:%20%E2%82%A66,000%20|%20Plan:%20Weekly%20(Within%201%20Month)" target="_blank" class="btn btn-primary btn-sm aid-wa-btn">
+                                <i class="bi bi-whatsapp"></i> Request on Admin WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-card aid-book-card" data-title="GSP 202 Peace and Conflict Studies" data-price="4500">
+                    <div class="business-img-wrapper">
+                        <a href="Student Aid/20261130_231242.jpg"><img src="Student Aid/20261130_231242.jpg" alt="MTH 111 Textbook"></a>
+                        <span class="business-badge">Bookshop: ₦4,500</span>
+                    </div>
+                    <div class="business-body">
+                        <h3>GSP 202: Peace & Conflict Studies</h3>
+                        <p>Installment Total: <strong>₦5,500</strong> (within 1 month — weekly or monthly).</p>
+                        <div class="aid-plan-row">
+                            <select class="smart-input aid-plan-select">
+                                <option value="Weekly (Within 1 Month)">Weekly (Within 1 Month)</option>
+                                <option value="Monthly (Within 1 Month)">Monthly (Within 1 Month)</option>
+                            </select>
+                        </div>
+                        <div class="business-actions">
+                            <a href="https://wa.me/2349068890217?text=Hello%20JSA%20Admin,%20I%20want%20to%20request%20GSP%20202%20Peace%20and%20Conflict%20Studies%20via%20Student%20Aid.%20Bookshop:%20%E2%82%A64,500%20|%20Total%20Installment:%20%E2%82%A65,500%20|%20Plan:%20Weekly%20(Within%201%20Month)" target="_blank" class="btn btn-primary btn-sm aid-wa-btn">
+                                <i class="bi bi-whatsapp"></i> Request on Admin WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-card aid-book-card" data-title="STA 272 Probability Distribution" data-price="6000">
+                    <div class="business-img-wrapper">
+                        <a href="Student Aid/20261130_231345.jpg"><img src="Student Aid/20261130_231345.jpg" alt="MTH 111 Textbook"></a>
+                        <span class="business-badge">Bookshop: ₦6,000</span>
+                    </div>
+                    <div class="business-body">
+                        <h3>STA 272: Probability Distribution</h3>
+                        <p>Installment Total: <strong>₦7,000</strong> (within 1 month — weekly or monthly).</p>
+                        <div class="aid-plan-row">
+                            <select class="smart-input aid-plan-select">
+                                <option value="Weekly (Within 1 Month)">Weekly (Within 1 Month)</option>
+                                <option value="Monthly (Within 1 Month)">Monthly (Within 1 Month)</option>
+                            </select>
+                        </div>
+                        <div class="business-actions">
+                            <a href="https://wa.me/2349068890217?text=Hello%20JSA%20Admin,%20I%20want%20to%20request%20STA%20272%20Probability%20Distribution%20via%20Student%20Aid.%20Bookshop:%20%E2%82%A66,000%20|%20Total%20Installment:%20%E2%82%A67,000%20|%20Plan:%20Weekly%20(Within%201%20Month)" target="_blank" class="btn btn-primary btn-sm aid-wa-btn">
+                                <i class="bi bi-whatsapp"></i> Request on Admin WhatsApp
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Business 2 -->
-            <div class="business-card">
-                <div class="business-img-wrapper">
-                    <a href="Student Business/fashion designa.jpg" target="_blank"> <img src="Student Business/fashion designa.jpg" alt="Justice Ad Graphix"></a>
-                    <span class="business-badge">Fashion & Style</span>
-                </div>
-                <div class="business-body">
-                    <h3>Elysian Apparel</h3>
-                    <p>Quality thrift items, custom hoodies, student-friendly sneakers, and casual streetwear.</p>
-                    <div class="business-contact-info">
-                        <i class="bi bi-telephone-fill"></i> <span>+234 903 555 1234</span>
-                    </div>
-                    <div class="business-actions">
-                        <a href="https://wa.me/2349035551234" target="_blank" class="btn btn-primary btn-sm">
-                            <i class="bi bi-whatsapp"></i> Chat on WhatsApp
-                        </a>
-                    </div>
-                </div>
+            <!-- TERMS & CONDITIONS (1-MONTH REPAYMENT) -->
+            <div class="smart-card smart-mt-lg">
+                <h3 class="admin-card-title">
+                    <i class="bi bi-shield-check"></i> Student Aid Terms & Conditions (Within 1 Month)
+                </h3>
+                <ol class="aid-terms-list">
+                    <li><strong>School Identity:</strong> Upload your Student ID Card or any valid school identity document (such as course registration).</li>
+                    <li><strong>Collateral Deposit:</strong> Drop a spare smartphone/tablet, a laptop (if available), a power bank, or another valuable item for safekeeping until repayment is completed.</li>
+                    <li><strong>Roommate / Friend Guarantor:</strong> Provide a roommate or friend guarantor's details (name, lodge/hostel, and active phone/WhatsApp number).</li>
+                    <li><strong>1-Month Repayment & +₦1,000 Fee:</strong> All payments must be completed <strong>within 1 month</strong> (weekly or monthly), with a <strong>₦1,000</strong> gain added to the textbook price (e.g., ₦5,000 textbook = ₦6,000 total).</li>
+                </ol>
             </div>
 
+            <!-- UPLOAD / REQUEST A TEXTBOOK NOT IN THE LIST -->
+            <div class="smart-card smart-mt-lg">
+                <h3 class="admin-card-title">
+                    <i class="bi bi-journal-plus"></i> Upload Textbook You Want
+                </h3>
+                <p class="admin-subtext">Don't see your textbook above? Upload its photo, enter the bookshop price, attach your school ID/course reg, and fill in collateral & guarantor details.</p>
 
-        </div>
-    </section>
+                <form id="studentAidForm" class="smart-mt">
+                    <div class="smart-row-2col">
+                        <div class="smart-field">
+                            <label for="aidBookTitle">Textbook Title / Course</label>
+                            <input type="text" id="aidBookTitle" class="smart-input" placeholder="e.g. COS 234 Operating Systems" required>
+                        </div>
 
-
-
-
-    <!-- SMART TABLE SECTION -->
-    <section id="timetable" class="portal-section">
-        <div class="section-header">
-            <h1>Smart Table</h1>
-            <p>Set dates, paste images or videos, edit at anytime, and get alerted on time.</p>
-        </div>
-
-        <!-- 1. INPUT / EDIT FORM CARD -->
-        <div class="smart-card">
-            <form id="smartTableForm">
-                <div class="smart-row-2col">
-                    <div class="smart-field">
-                        <label for="taskTitle">Course / Assignment Title</label>
-                        <input
-                            type="text"
-                            id="taskTitle"
-                            class="smart-input"
-                            placeholder="e.g. COS 141 Assignment"
-                            required
-                        >
+                        <div class="smart-field">
+                            <label for="aidBookPrice">Bookshop Price (₦)</label>
+                            <input type="number" id="aidBookPrice" class="smart-input" placeholder="e.g. 5000" min="500" required>
+                        </div>
                     </div>
 
-                    <div class="smart-field">
-                        <label for="taskDueTime">Due Date & Alarm Time</label>
-                        <input
-                            type="datetime-local"
-                            id="taskDueTime"
-                            class="smart-input"
-                            required
-                        >
-                    </div>
-                </div>
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidBookPhoto">Upload Textbook Picture</label>
+                            <input type="file" id="aidBookPhoto" class="smart-input" accept="image/*" required>
+                        </div>
 
-                <div class="smart-field smart-mt">
-                    <label for="smartPasteBox">
-                        Notes or Paste Media Here
+                        <div class="smart-field">
+                            <label for="aidIdUpload">Upload Student ID Card / Course Reg.</label>
+                            <input type="file" id="aidIdUpload" class="smart-input" accept="image/*,application/pdf" required>
+                        </div>
+                    </div>
+
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidCollateral">Collateral Item (Smartphone/Tablet, Laptop, Power Bank, etc.)</label>
+                            <input type="text" id="aidCollateral" class="smart-input" placeholder="e.g. Power bank / Spare phone / Laptop" required>
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidPlan">Repayment Plan (Within 1 Month)</label>
+                            <select id="aidPlan" class="smart-input">
+                                <option value="Weekly (Within 1 Month)">Weekly (Within 1 Month)</option>
+                                <option value="Monthly (Within 1 Month)">Monthly (Within 1 Month)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidGuarantorName">Roommate / Friend Guarantor Name & Lodge/Hostel</label>
+                            <input type="text" id="aidGuarantorName" class="smart-input" placeholder="e.g. Chinedu Eze — Hilltop Lodge" required>
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidGuarantorPhone">Guarantor Phone / WhatsApp Number</label>
+                            <input type="text" id="aidGuarantorPhone" class="smart-input" placeholder="e.g. +234 803 000 0000" required>
+                        </div>
+                    </div>
+
+                    <div id="aidInstallmentSummary" class="aid-summary-box smart-mt" style="display: none;"></div>
+
+                    <label class="admin-checkbox-row smart-mt">
+                        <input type="checkbox" id="aidAgreeTerms" required>
+                        <span>I agree to repay within 1 month (+₦1,000 fee), provide my ID/course reg, drop collateral, and confirm my roommate/friend guarantor.</span>
                     </label>
-                    <textarea
-                        id="smartPasteBox"
-                        class="smart-input smart-textarea"
-                        rows="3"
-                        placeholder="Type notes here, or paste a picture / video directly..."
-                    ></textarea>
 
-                    <div class="smart-media-bar">
-                        <label for="mediaFileInput" class="btn btn-secondary btn-sm smart-auto-btn">
-                            <i class="bi bi-paperclip"></i> Attach Image / Video 
-                        </label>
-                        <input type="file" id="mediaFileInput" accept="image/*,video/*" hidden>
-
-                        <button
-                            type="button"
-                            id="clearMediaBtn"
-                            class="btn btn-danger btn-sm smart-auto-btn"
-                            style="display: none;"
-                        >
-                            <i class="bi bi-x-circle"></i> Remove Media
+                    <div class="smart-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-whatsapp"></i> Send Request to Admin WhatsApp
                         </button>
                     </div>
+                    
+                </form>
+            </div>
+        </section>
 
-                    <div id="pastePreviewContainer" class="smart-preview" style="display: none;"></div>
+        <!-- ADMIN PORTAL SECTION -->
+        <section id="admin" class="portal-section">
+            <div class="section-header">
+                <h1>JSA Admin Portal</h1>
+                <p>Manage Campus News and Student's Businesses.</p>
+            </div>
+
+            <!-- 1. ADMIN LOGIN GATE -->
+            <div class="smart-card admin-login-card" id="adminLoginBox">
+                <div class="admin-bar-header">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-shield-lock-fill"></i> Admin Sign In
+                    </h3>
+
+                    <button type="button" id="backToNewsBtn" class="btn btn-secondary btn-sm smart-auto-btn">
+                        <i class="bi bi-arrow-left"></i> Back to News
+                    </button>
+                </div>
+                <p class="admin-subtext">Enter your admin email and passcode to publish or manage items.</p>
+
+                <form id="adminLoginForm" class="smart-mt">
+                    <div class="smart-field">
+                        <label for="adminEmail">Admin Email</label>
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            class="smart-input"
+                            placeholder="e.g. admin@jsa-unn.ng"
+                            required
+                        >
+                    </div>
+
+                    <div class="smart-field smart-mt">
+                        <label for="adminPasscode">Admin Passcode</label>
+                        <div class="password-input-wrapper">
+                            <input
+                                type="password"
+                                id="adminPasscode"
+                                class="smart-input"
+                                placeholder="Enter passcode (e.g. jsa2026)"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="togglePasscodeBtn"
+                                class="password-toggle-btn"
+                                aria-label="Show or hide passcode"
+                                title="Show Password"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="adminLoginError" class="admin-error-msg" style="display: none;">
+                        Incorrect email or passcode. Please try again.
+                    </p>
+
+                    <div class="smart-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i> Sign In as Admin
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 2. ADMIN DASHBOARD -->
+            <div id="adminDashboardBox" style="display: none;">
+                <div class="smart-card">
+                    <div class="admin-bar-header">
+                        <h3 class="admin-card-title">
+                            <i class="bi bi-shield-check"></i> Admin Controls Active
+                        </h3>
+                        <button type="button" id="adminLogoutBtn" class="btn btn-danger btn-sm smart-auto-btn">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </div>
                 </div>
 
-                <div class="smart-actions">
-                    <button type="submit" id="saveTaskBtn" class="btn btn-primary">
-                        <i class="bi bi-alarm-fill"></i> Set Alarm
-                    </button>
-                    <button
-                        type="button"
-                        id="cancelEditBtn"
-                        class="btn btn-secondary"
-                        style="display: none;"
-                    >
-                        <i class="bi bi-x-lg"></i> Cancel Edit
-                    </button>
+                <!-- Publish Campus News Form -->
+                <div class="smart-card smart-mt-lg">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-plus-circle-fill"></i> Publish Campus News
+                    </h3>
+
+                    <form id="adminNewsForm" class="smart-mt">
+                        <div class="smart-row-2col">
+                            <div class="smart-field">
+                                <label for="newsTitleInput">Headline / Title</label>
+                                <input
+                                    type="text"
+                                    id="newsTitleInput"
+                                    class="smart-input"
+                                    placeholder="e.g. 2026/2027 Post-UTME Screening Update"
+                                    required
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="newsMediaType">Media Type</label>
+                                <select id="newsMediaType" class="smart-input">
+                                    <option value="image">Image (JPG / PNG)</option>
+                                    <option value="pdf">PDF Document</option>
+                                    <option value="video">Video (MP4)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="smart-row-2col smart-mt">
+                            <div class="smart-field">
+                                <label for="newsMediaUrl">File Path or Upload File</label>
+                                <input
+                                    type="text"
+                                    id="newsMediaUrl"
+                                    class="smart-input"
+                                    placeholder="e.g. Campus News/Main-gate.jpg"
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="newsFileUpload">Or Pick Local File (Preview)</label>
+                                <input
+                                    type="file"
+                                    id="newsFileUpload"
+                                    class="smart-input"
+                                    accept="image/*,video/*,application/pdf"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="smart-row-2col smart-mt">
+                            <div class="smart-field">
+                                <label for="newsShortText">Short Intro Text (Always Visible)</label>
+                                <input
+                                    type="text"
+                                    id="newsShortText"
+                                    class="smart-input"
+                                    placeholder="e.g. The University of Nigeria Nsukka has officially"
+                                    required
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="newsMoreText">Extra Text (Revealed on "See More")</label>
+                                <input
+                                    type="text"
+                                    id="newsMoreText"
+                                    class="smart-input"
+                                    placeholder="e.g. released the updated academic calendar."
+                                >
+                            </div>
+                        </div>
+
+                        <label class="admin-checkbox-row smart-mt">
+                            <input type="checkbox" id="newsPinTop">
+                            <span>Pin this news post to the top (overrides shuffle)</span>
+                        </label>
+
+                        <div class="smart-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send-fill"></i> Publish to Campus News
+                            </button>
+                        </div>
+                    </form>
                 </div>
-            </form>
-        </div>
 
-        <!-- 2. ASSIGNMENTS TABLE CARD -->
-        <div class="smart-card smart-mt-lg">
-            <table class="smart-table">
-                <thead>
-                    <tr>
-                        <th>Course / Task</th>
-                        <th>Notes & Media</th>
-                        <th>Due Date & Time</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="smartTableBody"></tbody>
-            </table>
+                <!-- Manage Published News List -->
+                <div class="smart-card smart-mt-lg">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-list-check"></i> Manage Campus News Posts
+                    </h3>
+                    <div id="adminNewsManageList" class="admin-manage-list smart-mt"></div>
+                </div>
 
-            <p id="emptyTableMsg" class="smart-empty-msg">
-                No assignments set yet. Add one above to get started.
-            </p>
-        </div>
-    </section>
+                <!-- Add Student's Business Form -->
+                <div class="smart-card smart-mt-lg">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-bag-plus-fill"></i> Add Student's Business
+                    </h3>
 
-    <!-- 3. ALARM RINGING MODAL -->
-    <div id="alarmModal" class="alarm-overlay" style="display: none;">
-        <div class="alarm-box">
-            <div class="alarm-bell">
-                <i class="bi bi-alarm-fill"></i>
+                    <form id="adminBusinessForm" class="smart-mt">
+                        <div class="smart-row-2col">
+                            <div class="smart-field">
+                                <label for="bizNameInput">Business Name</label>
+                                <input
+                                    type="text"
+                                    id="bizNameInput"
+                                    class="smart-input"
+                                    placeholder="e.g. Lion Kicks UNN"
+                                    required
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="bizBadgeInput">Category Badge</label>
+                                <input
+                                    type="text"
+                                    id="bizBadgeInput"
+                                    class="smart-input"
+                                    placeholder="e.g. Footwear & Thrift"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="smart-row-2col smart-mt">
+                            <div class="smart-field">
+                                <label for="bizPhoneInput">WhatsApp / Phone Number</label>
+                                <input
+                                    type="text"
+                                    id="bizPhoneInput"
+                                    class="smart-input"
+                                    placeholder="e.g. +234 906 889 0217"
+                                    required
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="bizSearchTags">Search Keywords (`data-title`)</label>
+                                <input
+                                    type="text"
+                                    id="bizSearchTags"
+                                    class="smart-input"
+                                    placeholder="e.g. Shoes Sneakers Thrift UNN"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="smart-row-2col smart-mt">
+                            <div class="smart-field">
+                                <label for="bizImageUrl">Flyer / Product Image Path</label>
+                                <input
+                                    type="text"
+                                    id="bizImageUrl"
+                                    class="smart-input"
+                                    placeholder="e.g. Student Business/fashion designa.jpg"
+                                >
+                            </div>
+
+                            <div class="smart-field">
+                                <label for="bizFileUpload">Or Pick Local Image (Preview)</label>
+                                <input
+                                    type="file"
+                                    id="bizFileUpload"
+                                    class="smart-input"
+                                    accept="image/*"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="smart-field smart-mt">
+                            <label for="bizDescInput">Business Description</label>
+                            <textarea
+                                id="bizDescInput"
+                                class="smart-input smart-textarea"
+                                rows="2"
+                                placeholder="Describe the products or services offered..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="smart-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle-fill"></i> Publish to Student's Business
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Manage Published Businesses List -->
+                <div class="smart-card smart-mt-lg">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-shop"></i> Manage Student's Businesses
+                    </h3>
+                    <div id="adminBusinessManageList" class="admin-manage-list smart-mt"></div>
+                </div>
             </div>
-            <p class="alarm-tag">DUE TIME REACHED</p>
-            <h2 id="alarmTaskTitle">Assignment Due</h2>
-            <p id="alarmTaskNote" class="alarm-note"></p>
-            <div id="alarmMediaPreview" class="alarm-media"></div>
-            <button type="button" id="stopAlarmBtn" class="btn btn-danger alarm-stop-btn">
-                <i class="bi bi-stop-circle-fill"></i> Stop Alarm
-            </button>
-        </div>
-    </div>
+        </section>
 
-    <!-- 4. MEDIA VIEWER MODAL (FOR OPENING PICTURES & VIDEOS) -->
-    <div id="mediaViewerModal" class="media-viewer-overlay" style="display: none;">
-        <div class="media-viewer-card">
-            <div class="media-viewer-header">
-                <h3 id="viewerTitle">Attached Media</h3>
-                <button type="button" id="closeViewerBtn" class="viewer-close-btn" aria-label="Close Viewer">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-            </div>
-            <div id="viewerContent" class="media-viewer-body"></div>
-        </div>
-    </div>
-
-    
-    
-  </main>
-
-
-
+    </main>
 
     <script src="script.js"></script>
 </body>
+
 </html>
