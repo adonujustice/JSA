@@ -4,8 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   const ADMIN_EMAIL = "adonujustice9@gmail.com";
   const ADMIN_PASS = "0987654";
-  const ADMIN_WHATSAPP = "2349068890217";
-  const INSTALLMENT_GAIN = 1000;
 
   const NEWS_STORAGE_KEY = "jsa_campus_news";
   const BIZ_STORAGE_KEY = "jsa_student_businesses";
@@ -533,65 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
     clearId: "clearBusinessSearch",
     emptyId: "businessEmptyMsg",
     cardSelector: "#business .business-card",
-  });
-
-  // 5. STUDENT AID (1-MONTH REPAYMENT, +₦1,000 GAIN & WHATSAPP REDIRECT)
-  const aidBookPriceInput = document.getElementById("aidBookPrice");
-  const aidSummaryBox = document.getElementById("aidInstallmentSummary");
-  const studentAidForm = document.getElementById("studentAidForm");
-
-  document.querySelectorAll(".aid-book-card").forEach((card) => {
-    const select = card.querySelector(".aid-plan-select");
-    const waBtn = card.querySelector(".aid-wa-btn");
-    const title = card.dataset.title;
-    const bookPrice = Number(card.dataset.price);
-    const totalDue = bookPrice + INSTALLMENT_GAIN;
-
-    select?.addEventListener("change", () => {
-      const msg = `Hello JSA Admin, I want to request "${title}" via Student Aid (Within 1 Month). Bookshop: ₦${bookPrice.toLocaleString()} | Total Installment: ₦${totalDue.toLocaleString()} | Plan: ${select.value}.`;
-      waBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-    });
-  });
-
-  aidBookPriceInput?.addEventListener("input", () => {
-    const price = Number(aidBookPriceInput.value || 0);
-    if (!price || !aidSummaryBox) {
-      if (aidSummaryBox) aidSummaryBox.style.display = "none";
-      return;
-    }
-    const totalDue = price + INSTALLMENT_GAIN;
-    aidSummaryBox.style.display = "block";
-    aidSummaryBox.innerHTML = `
-      Bookshop Price: <strong>₦${price.toLocaleString()}</strong>  | 
-      Total Installment (+₦1,000 gain): <strong>₦${totalDue.toLocaleString()}</strong> (Due within 1 month)
-    `;
-  });
-
-  studentAidForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.getElementById("aidBookTitle").value.trim();
-    const bookPrice = Number(aidBookPriceInput.value);
-    const totalDue = bookPrice + INSTALLMENT_GAIN;
-    const plan = document.getElementById("aidPlan").value;
-    const collateral = document.getElementById("aidCollateral").value.trim();
-    const guarantor = document.getElementById("aidGuarantorName").value.trim();
-    const guarantorPhone = document.getElementById("aidGuarantorPhone").value.trim();
-    const bookFile = document.getElementById("aidBookPhoto").files[0]?.name || "Selected";
-    const idFile = document.getElementById("aidIdUpload").files[0]?.name || "Selected";
-
-    const message = [
-      "Hello JSA Admin, I want to request a textbook Here are my details my :",
-      `- Textbook: ${title}`,
-      `- Bookshop Price: ₦${bookPrice.toLocaleString()}`,
-      `- Total Installment (+₦1,000): ₦${totalDue.toLocaleString()}`,
-      `- Plan: ${plan}`,
-      `- Collateral Item: ${collateral}`,
-      `- Guarantor: ${guarantor} (${guarantorPhone})`,
-      `- Textbook Photo: ${bookFile} (will attach in chat)`,
-      `- School ID / Course Reg: ${idFile} (will attach in chat)`,
-    ].join("\n");
-
-    window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
   });
 
   // INITIALIZE PAGE STATE
