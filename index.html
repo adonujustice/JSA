@@ -103,17 +103,17 @@
         <section id="student-aid" class="portal-section">
             <div class="section-header">
                 <h1>Student Aid</h1>
-                <p>Need a textbook from the bookshop but don't really have the money at the moment? Request for the textbook here and repay within <strong>1 month</strong> (weekly or monthly) with an interest of <strong style="color: lawngreen;">N1,000</strong> installment fee.</p>
+                <p>Need a textbook(s) from the bookshop but don't really have the money at the moment? Request for the textbook(s) here and repay within <strong>1 month</strong> (weekly or monthly) with an interest of <strong style="color: lawngreen;">N1,000</strong> installment fee.</p>
             </div>
 
             <!-- BOOKSHOP TEXTBOOKS (Edit images & prices directly in HTML) -->
             <div class="aid-grid">
                 <div class="business-card">
                     <div class="business-img-wrapper">
-                        <a href="Student Aid/20261128_140241.jpg"><img src="Student Aid/20261128_140241.jpg" alt="MTH 321 Textbook"></a>
+                        <a href="Student Aid/COS.jpg"><img src="Student Aid/COS.jpg" alt="COS 321: Artificial Intelligence"></a>
                     </div>
                     <div class="business-body">
-                        <h3>MTH 321: Distribution theory</h3>
+                        <h3>COS 321: Artificial Intelligence</h3>
                         <p>Textbook: <strong style="color: white;">N5,000</strong></p>
                         <p>Installment Total: <strong style="color: white;">N6,000</strong> (within 1 month — weekly or within a month).</p>
                     </div>
@@ -121,10 +121,10 @@
 
                 <div class="business-card">
                     <div class="business-img-wrapper">
-                        <a href="Student Aid/20261130_231345.jpg"><img src="Student Aid/20261130_231345.jpg" alt="STA 341 Textbook"></a>
+                        <a href="Student Aid/CHEM.jpg"><img src="Student Aid/CHEM.jpg" alt="CHEM 341: Understanding Chemistry"></a>
                     </div>
                     <div class="business-body">
-                        <h3>STA 341: Principles of Applied Statistics</h3>
+                        <h3>CHEM 341: Understanding Chemistry</h3>
                         <p>Textbook: <strong style="color: white;">N4,000</strong></p>
                         <p>Installment Total: <strong style="color: white;">N5,000</strong> (within 1 month — weekly or within a month).</p>
                     </div>
@@ -132,10 +132,10 @@
 
                 <div class="business-card">
                     <div class="business-img-wrapper">
-                        <a href="Student Aid/20261130_231242.jpg"><img src="Student Aid/20261130_231242.jpg" alt="STA 321 Textbook"></a>
+                        <a href="Student Aid/PHY.jpg"><img src="Student Aid/PHY.jpg" alt="PHY 341: Understanding Physics"></a>
                     </div>
                     <div class="business-body">
-                        <h3>CEDR 341: Basic Entrepreneurship</h3>
+                        <h3>PHY 341: Understanding Physics</h3>
                         <p>Textbook: <strong style="color: white;">N6,000</strong></p>
                         <p>Installment Total: <strong style="color: white;">N7,000</strong> (within 1 month — weekly or within a month).</p>
                     </div>
@@ -158,20 +158,192 @@
                 </ol>
             </div>
 
-            <!-- UPLOAD / REQUEST A TEXTBOOK -->
+            <!-- STUDENT AID INPUTS & REQUEST BUTTON (PLACED BETWEEN TERMS & CONDITIONS AND REQUEST BUTTON) -->
             <div class="smart-card smart-mt-lg">
                 <h3 class="admin-card-title">
-                    <i class="bi bi-journal-plus"></i> Upload The Textbook You Need
+                    <i class="bi bi-journal-plus"></i> Textbook Aid Request Form
                 </h3>
                 <p class="admin-subtext">The above pictures serve as templates.</p>
-                <p class="admin-subtext" style="color: lawngreen;">- Upload a photo of the textbook(s) you need and send to the admin's WhatsApp contact below.</p>
-                <p class="admin-subtext" style="color: lawngreen;">- Remember before sending a request for textbook(s), read the terms and conditions one more time.</p>
+                <p class="admin-subtext" style="color: lawngreen;">- Fill in all fields required by the Terms & Conditions before clicking Request.</p>
+                <p class="admin-subtext" style="color: lawngreen;">- Your request is sent first to the Admin for Student Aid approval.</p>
 
-                <div class="smart-actions">
-                    <a href="https://wa.me/2349068890217" target="_blank" class="btn btn-primary" style="text-decoration: none;">
-                        <i class="bi bi-whatsapp"></i> Send Request to Admin WhatsApp
-                    </a>
-                </div>
+                <form id="studentAidForm" class="smart-mt">
+                    <div class="smart-row-2col">
+                        <div class="smart-field">
+                            <label for="aidStudentName">Student Full Name</label>
+                            <input
+                                type="text"
+                                id="aidStudentName"
+                                class="smart-input"
+                                placeholder="e.g. Chukwuemeka Okafor"
+                                required
+                            >
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidRegNumber">Matric / Registration Number</label>
+                            <input
+                                type="text"
+                                id="aidRegNumber"
+                                class="smart-input"
+                                placeholder="e.g. 2023/245678"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidStudentPhone">Student Phone / WhatsApp Number</label>
+                            <input
+                                type="tel"
+                                id="aidStudentPhone"
+                                class="smart-input"
+                                placeholder="e.g. +234 801 234 5678"
+                                required
+                            >
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidRepaymentPlan">Repayment Plan (Within 1 Month)</label>
+                            <select id="aidRepaymentPlan" class="smart-input" required>
+                                <option value="Weekly (Within 1 Month)">Weekly (Within 1 Month)</option>
+                                <option value="Monthly (Within 1 Month)">Monthly (Within 1 Month)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidTextbookTitle">Textbook Title & Course Code</label>
+                            <input
+                                type="text"
+                                id="aidTextbookTitle"
+                                class="smart-input"
+                                placeholder="e.g. STA 341: Principles of Applied Statistics"
+                                required
+                            >
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidTextbookPrice">Textbook Price (N)</label>
+                            <input
+                                type="number"
+                                id="aidTextbookPrice"
+                                class="smart-input"
+                                min="500"
+                                step="100"
+                                placeholder="e.g. 4000"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <p id="aidInstallmentSummary" class="aid-calc-note smart-mt">
+                        Installment Total (+N1,000 fee): <strong>N1,000</strong> (within 1 month)
+                    </p>
+
+                    <!-- Term 1 & Textbook Photo -->
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidIdUpload">1. Student ID / Valid School Identity Document</label>
+                            <input
+                                type="file"
+                                id="aidIdUpload"
+                                class="smart-input"
+                                accept="image/*,application/pdf"
+                                required
+                            >
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidBookPhotoUpload">Photo of Textbook(s) Needed</label>
+                            <input
+                                type="file"
+                                id="aidBookPhotoUpload"
+                                class="smart-input"
+                                accept="image/*"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Term 2: Collateral Deposit -->
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidCollateralItem">2. Collateral Deposit Item</label>
+                            <select id="aidCollateralItem" class="smart-input" required>
+                                <option value="">Select collateral item...</option>
+                                <option value="Spare Smartphone / Tablet">Spare Smartphone / Tablet</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Power Bank">Power Bank</option>
+                                <option value="Other Valuable Item">Other Valuable Item</option>
+                            </select>
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidCollateralDetails">Collateral Description / Serial / Condition</label>
+                            <input
+                                type="text"
+                                id="aidCollateralDetails"
+                                class="smart-input"
+                                placeholder="e.g. Oraimo 20,000mAh power bank, working well"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Term 3: Roommate / Friend Guarantor -->
+                    <div class="smart-row-2col smart-mt">
+                        <div class="smart-field">
+                            <label for="aidGuarantorName">3. Roommate / Friend Guarantor Name</label>
+                            <input
+                                type="text"
+                                id="aidGuarantorName"
+                                class="smart-input"
+                                placeholder="e.g. Chidera Eze"
+                                required
+                            >
+                        </div>
+
+                        <div class="smart-field">
+                            <label for="aidGuarantorLodge">Guarantor Lodge / Hostel</label>
+                            <input
+                                type="text"
+                                id="aidGuarantorLodge"
+                                class="smart-input"
+                                placeholder="e.g. Hilltop / Mary Slessor Hostel"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="smart-field smart-mt">
+                        <label for="aidGuarantorPhone">Guarantor Active Phone / WhatsApp Number</label>
+                        <input
+                            type="tel"
+                            id="aidGuarantorPhone"
+                            class="smart-input"
+                            placeholder="e.g. +234 802 345 6789"
+                            required
+                        >
+                    </div>
+
+                    <!-- Term 4: Terms Agreement -->
+                    <label class="admin-checkbox-row smart-mt">
+                        <input type="checkbox" id="aidTermsAgree" required>
+                        <span>I agree to repay within <strong>1 month</strong> (weekly or monthly) with the <strong>+N1,000</strong> installment fee and deposit collateral until repayment is completed.</span>
+                    </label>
+
+                    <p id="aidStatusMsg" class="aid-status-msg" style="display: none;"></p>
+
+                    <!-- REQUEST BUTTON -->
+                    <div class="smart-actions">
+                        <button type="submit" id="submitAidRequestBtn" class="btn btn-primary">
+                            <i class="bi bi-send-check-fill"></i> Send Request
+                        </button>
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -179,7 +351,7 @@
         <section id="admin" class="portal-section">
             <div class="section-header">
                 <h1>JSA Admin Portal</h1>
-                <p>Manage Campus News and Student's Businesses.</p>
+                <p>Manage Campus News, Student's Businesses, and Student Aid Approvals.</p>
             </div>
 
             <!-- 1. ADMIN LOGIN GATE -->
@@ -328,6 +500,15 @@
                             </div>
                         </div>
 
+                        <div class="smart-field smart-mt">
+                            <label for="newsExpiresAt">Disappear Timer (Leave blank for permanent)</label>
+                            <input
+                                type="datetime-local"
+                                id="newsExpiresAt"
+                                class="smart-input"
+                            >
+                        </div>
+
                         <label class="admin-checkbox-row smart-mt">
                             <input type="checkbox" id="newsPinTop">
                             <span>Pin this news post to the top (overrides shuffle)</span>
@@ -426,6 +607,15 @@
                         </div>
 
                         <div class="smart-field smart-mt">
+                            <label for="bizExpiresAt">Disappear Timer (Leave blank for permanent)</label>
+                            <input
+                                type="datetime-local"
+                                id="bizExpiresAt"
+                                class="smart-input"
+                            >
+                        </div>
+
+                        <div class="smart-field smart-mt">
                             <label for="bizDescInput">Business Description</label>
                             <textarea
                                 id="bizDescInput"
@@ -450,6 +640,15 @@
                         <i class="bi bi-shop"></i> Manage Student's Businesses
                     </h3>
                     <div id="adminBusinessManageList" class="admin-manage-list smart-mt"></div>
+                </div>
+
+                <!-- Admin for Student Aid -->
+                <div class="smart-card smart-mt-lg">
+                    <h3 class="admin-card-title">
+                        <i class="bi bi-book-half"></i> Admin for Student Aid (Approval Queue)
+                    </h3>
+                    <p class="admin-subtext">All student textbook requests arrive here first for Admin review, approval, rejection, or notification.</p>
+                    <div id="adminAidManageList" class="admin-manage-list smart-mt"></div>
                 </div>
             </div>
         </section>

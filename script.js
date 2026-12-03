@@ -1,13 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ==========================================
-  // 0. ADMIN AUTH, NEWS & BUSINESSES
-  // ==========================================
+
+  // 0. ADMIN AUTH, NEWS, BUSINESSES & STUDENT AID
+
   const ADMIN_EMAIL = "adonujustice9@gmail.com";
   const ADMIN_PASS = "0987654";
 
   const NEWS_STORAGE_KEY = "jsa_campus_news";
   const BIZ_STORAGE_KEY = "jsa_student_businesses";
+  const AID_STORAGE_KEY = "jsa_student_aid_requests";
   const ADMIN_SESSION_KEY = "jsa_admin_logged_in";
+  const AID_FEE = 1000;
 
   const defaultNews = [
     {
@@ -18,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shortText: "The University of Nigeria Nsukka has officially",
       moreText: "Renovated it's first gate in the 2026/2027",
       pinned: false,
+      expiresAt: "",
     },
     {
       id: 2,
@@ -28,15 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shortText: "The University of Nigeria Nsukka has officially",
       moreText: "Release the admission list for 2026/2027",
       pinned: false,
-    },
-    {
-      id: 3,
-      title: "UNN Campus Video Update",
-      mediaType: "video",
-      mediaUrl: "Campus News/IT.mp4",
-      shortText: "Watch the latest Justice content",
-      moreText: "video in campus",
-      pinned: false,
+      expiresAt: "",
     },
   ];
 
@@ -51,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Your sure plug for professional graphic design, logo branding, packaging labels, and flyers.",
       phoneDisplay: "+234 906 889 0217",
       whatsappNumber: "2349068890217",
+      expiresAt: "",
     },
     {
       id: 2,
@@ -62,14 +58,18 @@ document.addEventListener("DOMContentLoaded", () => {
         "Quality thrift items, custom hoodies, student-friendly sneakers, and casual streetwear.",
       phoneDisplay: "+234 903 555 1234",
       whatsappNumber: "2349035551234",
+      expiresAt: "",
     },
   ];
 
   let newsList = JSON.parse(localStorage.getItem(NEWS_STORAGE_KEY)) || defaultNews;
   let businessList = JSON.parse(localStorage.getItem(BIZ_STORAGE_KEY)) || defaultBusinesses;
+  let aidRequests = JSON.parse(localStorage.getItem(AID_STORAGE_KEY)) || [];
   let isAdminLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
   let uploadedNewsDataUrl = "";
   let uploadedBizDataUrl = "";
+  let aidIdDocDataUrl = "";
+  let aidBookPhotoDataUrl = "";
 
   const newsGridEl = document.querySelector("#news .news-grid");
   const businessGridEl = document.querySelector("#business .business-grid");
@@ -89,6 +89,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const adminBusinessForm = document.getElementById("adminBusinessForm");
   const bizFileUpload = document.getElementById("bizFileUpload");
   const adminBusinessManageList = document.getElementById("adminBusinessManageList");
+
+  const studentAidForm = document.getElementById("studentAidForm");
+  const aidTextbookPriceInput = document.getElementById("aidTextbookPrice");
+  const aidInstallmentSummary = document.getElementById("aidInstallmentSummary");
+  const aidIdUpload = document.getElementById("aidIdUpload");
+  const aidBookPhotoUpload = document.getElementById("aidBookPhotoUpload");
+  const aidStatusMsg = document.getElementById("aidStatusMsg");
+  const adminAidManageList = document.getElementById("adminAidManageList");
 
   function resetPasscodeVisibility() {
     if (adminPasscodeInput) adminPasscodeInput.type = "password";
@@ -112,6 +120,89 @@ document.addEventListener("DOMContentLoaded", () => {
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  // ==========================================
+  // TIMER HELPERS (CAMPUS NEWS & BUSINESS)
+  // ==========================================
+  function isItemExpired(expiresAt) {
+    if (!expiresAt) return false;
+    const expiryMs = new Date(expiresAt).getTime();
+    return !Number.isNaN(expiryMs) && Date.now() >= expiryMs;
+  }
+
+  function formatRemainingTime(expiresAt) {
+    if (!expiresAt) return "";
+    const diffMs = new Date(expiresAt).getTime() - Date.now();
+    if (Number.isNaN(diffMs) || diffMs <= 0) return "Expired";
+
+    const totalSec = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    const pad = (n) => String(n).padStart(2, "0");
+    return days > 0
+      ? `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`
+      : `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+  }
+
+  function toDatetimeLocalValue(expiresAt) {
+    if (!expiresAt) return "";
+    const d = new Date(expiresAt);
+    if (Number.isNaN(d.getTime())) return "";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function buildTimerBadgeHtml(expiresAt, type) {
+    if (!expiresAt) return "";
+    return `
+      <div class="post-timer-pill" data-countdown-for="${expiresAt}" data-countdown-type="${type}">
+        <i class="bi bi-clock-history"></i> Disappears in: ${formatRemainingTime(expiresAt)}
+      </div>
+    `;
+  }
+
+  function buildAdminTimerEditorHtml(item, kind) {
+    const dtVal = toDatetimeLocalValue(item.expiresAt);
+    return `
+      <div class="admin-timer-editor">
+        <input
+          type="datetime-local"
+          class="smart-input"
+          data-${kind}-timer-input="${item.id}"
+          value="${dtVal}"
+          title="Edit disappear date & time"
+        >
+        <button type="button" class="btn btn-primary btn-sm smart-auto-btn" data-save-${kind}-timer="${item.id}">
+          <i class="bi bi-clock"></i> Save Timer
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm smart-auto-btn" data-clear-${kind}-timer="${item.id}">
+          <i class="bi bi-infinity"></i> Clear Timer
+        </button>
+      </div>
+    `;
+  }
+
+  function updateAllLiveTimers() {
+    let anyNewsJustExpired = false;
+    let anyBizJustExpired = false;
+
+    document.querySelectorAll("[data-countdown-for]").forEach((badge) => {
+      const expiresAt = badge.dataset.countdownFor;
+      const type = badge.dataset.countdownType;
+      if (isItemExpired(expiresAt)) {
+        if (type === "news") anyNewsJustExpired = true;
+        if (type === "biz") anyBizJustExpired = true;
+      } else {
+        badge.innerHTML = `<i class="bi bi-clock-history"></i> Disappears in: ${formatRemainingTime(expiresAt)}`;
+      }
+    });
+
+    if (anyNewsJustExpired) renderCampusNews(false);
+    if (anyBizJustExpired) renderStudentBusinesses(false);
   }
 
   function buildNewsMediaHtml(item) {
@@ -151,12 +242,19 @@ document.addEventListener("DOMContentLoaded", () => {
     adminNewsManageList.innerHTML = "";
 
     newsList.forEach((item) => {
+      const timerInfo = item.expiresAt
+        ? isItemExpired(item.expiresAt)
+          ? `Expired (${new Date(item.expiresAt).toLocaleString()}) — Hidden from public`
+          : `Disappears: ${new Date(item.expiresAt).toLocaleString()} (${formatRemainingTime(item.expiresAt)})`
+        : "Permanent (no timer)";
+
       const row = document.createElement("div");
       row.className = "admin-manage-item";
       row.innerHTML = `
-        <div class="admin-manage-info">
+        <div class="admin-manage-info" style="flex:1;">
           <h4>${item.title} ${item.pinned ? "📌" : ""}</h4>
-          <span>Type: ${item.mediaType.toUpperCase()}</span>
+          <span>Type: ${item.mediaType.toUpperCase()} · ${timerInfo}</span>
+          ${buildAdminTimerEditorHtml(item, "news")}
         </div>
         <div class="admin-manage-actions">
           <button type="button" class="btn btn-secondary btn-sm smart-auto-btn" data-pin-news="${item.id}">
@@ -175,8 +273,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!newsGridEl) return;
     newsGridEl.innerHTML = "";
 
-    const pinned = newsList.filter((item) => item.pinned);
-    const unpinned = newsList.filter((item) => !item.pinned);
+    const activeNews = newsList.filter((item) => !isItemExpired(item.expiresAt));
+    const pinned = activeNews.filter((item) => item.pinned);
+    const unpinned = activeNews.filter((item) => !item.pinned);
     const orderedUnpinned = shouldShuffle ? shuffleArray(unpinned) : unpinned;
 
     [...pinned, ...orderedUnpinned].forEach((item) => {
@@ -191,6 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
       article.innerHTML = `
         ${buildNewsMediaHtml(item)}
         <div class="news-body">
+          ${buildTimerBadgeHtml(item.expiresAt, "news")}
           <h3>${item.title}</h3>
           <p>${item.shortText}${moreHtml}
         </div>
@@ -207,14 +307,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     businessList.forEach((biz) => {
       const imgSrc = biz.imageUrl || "Student Business/Justice Ad logo.jpg";
+      const timerInfo = biz.expiresAt
+        ? isItemExpired(biz.expiresAt)
+          ? `Expired (${new Date(biz.expiresAt).toLocaleString()}) — Hidden from public`
+          : `Disappears: ${new Date(biz.expiresAt).toLocaleString()} (${formatRemainingTime(biz.expiresAt)})`
+        : "Permanent (no timer)";
+
       const row = document.createElement("div");
       row.className = "admin-manage-item";
       row.innerHTML = `
-        <div style="display:flex;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;flex:1;">
           <img src="${imgSrc}" alt="${biz.name}" class="admin-manage-thumb">
-          <div class="admin-manage-info">
+          <div class="admin-manage-info" style="flex:1;">
             <h4>${biz.name}</h4>
-            <span>${biz.badge} · ${biz.phoneDisplay}</span>
+            <span>${biz.badge} · ${biz.phoneDisplay} · ${timerInfo}</span>
+            ${buildAdminTimerEditorHtml(biz, "biz")}
           </div>
         </div>
         <div class="admin-manage-actions">
@@ -231,7 +338,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!businessGridEl) return;
     businessGridEl.innerHTML = "";
 
-    const items = shouldShuffle ? shuffleArray(businessList) : businessList;
+    const activeBusinesses = businessList.filter((biz) => !isItemExpired(biz.expiresAt));
+    const items = shouldShuffle ? shuffleArray(activeBusinesses) : activeBusinesses;
 
     items.forEach((biz) => {
       const imgSrc = biz.imageUrl || "Student Business/Justice Ad logo.jpg";
@@ -248,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span class="business-badge">${biz.badge}</span>
         </div>
         <div class="business-body">
+          ${buildTimerBadgeHtml(biz.expiresAt, "biz")}
           <h3>${biz.name}</h3>
           <p>${biz.description}</p>
           <div class="business-contact-info">
@@ -264,6 +373,89 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     renderAdminBusinessList();
+  }
+
+  function saveAidRequests() {
+    try {
+      localStorage.setItem(AID_STORAGE_KEY, JSON.stringify(aidRequests));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderAdminAidList() {
+    if (!adminAidManageList) return;
+    adminAidManageList.innerHTML = "";
+
+    if (!aidRequests.length) {
+      adminAidManageList.innerHTML = `<p class="smart-empty-msg">No Student Aid requests submitted yet.</p>`;
+      return;
+    }
+
+    aidRequests.forEach((req) => {
+      const row = document.createElement("div");
+      row.className = "admin-manage-item";
+
+      const studentWa = normalizeWhatsappNumber(req.studentPhone) || "2349068890217";
+      const waMessage = encodeURIComponent(
+        `Hello ${req.studentName}, your JSA Student Aid request for "${req.textbookTitle}" (Total: ₦${Number(req.installmentTotal).toLocaleString()}, ${req.repaymentPlan}) is currently ${req.status.toUpperCase()}.`
+      );
+
+      row.innerHTML = `
+        <div class="admin-manage-info" style="flex:1;">
+          <h4>
+            ${req.studentName} (${req.regNumber})
+            <span class="aid-badge ${req.status.toLowerCase()}">${req.status}</span>
+          </h4>
+          <span>Submitted: ${req.submittedAt}</span>
+          <div class="aid-request-meta">
+            <div><strong>Textbook:</strong> ${req.textbookTitle}</div>
+            <div><strong>Amount:</strong> ₦${Number(req.textbookPrice).toLocaleString()} → <strong>₦${Number(req.installmentTotal).toLocaleString()}</strong></div>
+            <div><strong>Repayment:</strong> ${req.repaymentPlan}</div>
+            <div><strong>Student Phone:</strong> ${req.studentPhone}</div>
+            <div><strong>Collateral:</strong> ${req.collateralItem} (${req.collateralDetails})</div>
+            <div><strong>Guarantor:</strong> ${req.guarantorName} — ${req.guarantorLodge} (${req.guarantorPhone})</div>
+            <div><strong>ID Document:</strong> ${req.idFileName || "Uploaded"}</div>
+            <div><strong>Textbook Photo:</strong> ${req.bookPhotoName || "Uploaded"}</div>
+          </div>
+        </div>
+        <div class="admin-manage-actions">
+          <button type="button" class="btn btn-primary btn-sm smart-auto-btn" data-approve-aid="${req.id}">
+            <i class="bi bi-check-lg"></i> Approve
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm smart-auto-btn" data-reject-aid="${req.id}">
+            <i class="bi bi-x-lg"></i> Reject
+          </button>
+          <a href="https://wa.me/${studentWa}?text=${waMessage}" target="_blank" class="btn btn-secondary btn-sm smart-auto-btn">
+            <i class="bi bi-whatsapp"></i> Notify
+          </a>
+          <button type="button" class="btn btn-danger btn-sm smart-auto-btn" data-del-aid="${req.id}">
+            <i class="bi bi-trash-fill"></i> Delete
+          </button>
+        </div>
+      `;
+
+      adminAidManageList.appendChild(row);
+    });
+  }
+
+  function updateAidInstallmentSummary() {
+    if (!aidInstallmentSummary || !aidTextbookPriceInput) return;
+    const basePrice = Number(aidTextbookPriceInput.value) || 0;
+    const total = basePrice > 0 ? basePrice + AID_FEE : AID_FEE;
+    aidInstallmentSummary.innerHTML = `Installment Total (+₦1,000 fee): <strong>₦${total.toLocaleString()}</strong> (within 1 month)`;
+  }
+
+  function readFileAsDataUrl(fileInput, callback) {
+    const file = fileInput?.files?.[0];
+    if (!file) {
+      callback("");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => callback(ev.target.result);
+    reader.readAsDataURL(file);
   }
 
   function syncAdminUI() {
@@ -345,7 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
   adminLogoutBtn?.addEventListener("click", logoutAdmin);
 
   // ==========================================
-  // 2. NEWS & BUSINESS ADMIN ACTIONS
+  // 2. NEWS, BUSINESS & STUDENT AID ACTIONS
   // ==========================================
   newsFileUpload?.addEventListener("change", (e) => {
     const file = e.target.files[0];
@@ -366,6 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const urlInput = document.getElementById("newsMediaUrl").value.trim();
     const shortText = document.getElementById("newsShortText").value.trim();
     const moreText = document.getElementById("newsMoreText").value.trim();
+    const expiresAt = document.getElementById("newsExpiresAt").value || "";
     const pinned = document.getElementById("newsPinTop").checked;
 
     const newPost = {
@@ -376,6 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pdfLabel: `${title} (PDF)`,
       shortText,
       moreText,
+      expiresAt,
       pinned,
     };
 
@@ -393,8 +587,29 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   adminNewsManageList?.addEventListener("click", (e) => {
+    if (!isAdminLoggedIn) return;
+
+    const saveTimerBtn = e.target.closest("[data-save-news-timer]");
+    if (saveTimerBtn) {
+      const id = Number(saveTimerBtn.dataset.saveNewsTimer);
+      const input = adminNewsManageList.querySelector(`[data-news-timer-input="${id}"]`);
+      newsList = newsList.map((n) => (n.id === id ? { ...n, expiresAt: input?.value || "" } : n));
+      localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(newsList));
+      renderCampusNews(false);
+      return;
+    }
+
+    const clearTimerBtn = e.target.closest("[data-clear-news-timer]");
+    if (clearTimerBtn) {
+      const id = Number(clearTimerBtn.dataset.clearNewsTimer);
+      newsList = newsList.map((n) => (n.id === id ? { ...n, expiresAt: "" } : n));
+      localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(newsList));
+      renderCampusNews(false);
+      return;
+    }
+
     const btn = e.target.closest("[data-pin-news], [data-del-news]");
-    if (!btn || !isAdminLoggedIn) return;
+    if (!btn) return;
 
     const id = Number(btn.dataset.pinNews || btn.dataset.delNews);
     if (btn.dataset.pinNews) {
@@ -426,6 +641,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const phoneDisplay = document.getElementById("bizPhoneInput").value.trim();
     const dataTitle = document.getElementById("bizSearchTags").value.trim();
     const urlInput = document.getElementById("bizImageUrl").value.trim();
+    const expiresAt = document.getElementById("bizExpiresAt").value || "";
     const description = document.getElementById("bizDescInput").value.trim();
 
     const newBiz = {
@@ -437,6 +653,7 @@ document.addEventListener("DOMContentLoaded", () => {
       description,
       phoneDisplay,
       whatsappNumber: normalizeWhatsappNumber(phoneDisplay),
+      expiresAt,
     };
 
     businessList.unshift(newBiz);
@@ -453,13 +670,122 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   adminBusinessManageList?.addEventListener("click", (e) => {
+    if (!isAdminLoggedIn) return;
+
+    const saveTimerBtn = e.target.closest("[data-save-biz-timer]");
+    if (saveTimerBtn) {
+      const id = Number(saveTimerBtn.dataset.saveBizTimer);
+      const input = adminBusinessManageList.querySelector(`[data-biz-timer-input="${id}"]`);
+      businessList = businessList.map((b) => (b.id === id ? { ...b, expiresAt: input?.value || "" } : b));
+      localStorage.setItem(BIZ_STORAGE_KEY, JSON.stringify(businessList));
+      renderStudentBusinesses(false);
+      return;
+    }
+
+    const clearTimerBtn = e.target.closest("[data-clear-biz-timer]");
+    if (clearTimerBtn) {
+      const id = Number(clearTimerBtn.dataset.clearBizTimer);
+      businessList = businessList.map((b) => (b.id === id ? { ...b, expiresAt: "" } : b));
+      localStorage.setItem(BIZ_STORAGE_KEY, JSON.stringify(businessList));
+      renderStudentBusinesses(false);
+      return;
+    }
+
     const btn = e.target.closest("[data-del-biz]");
-    if (!btn || !isAdminLoggedIn) return;
+    if (!btn) return;
 
     const id = Number(btn.dataset.delBiz);
     businessList = businessList.filter((b) => b.id !== id);
     localStorage.setItem(BIZ_STORAGE_KEY, JSON.stringify(businessList));
     renderStudentBusinesses(false);
+  });
+
+  aidTextbookPriceInput?.addEventListener("input", updateAidInstallmentSummary);
+
+  aidIdUpload?.addEventListener("change", () => {
+    readFileAsDataUrl(aidIdUpload, (dataUrl) => {
+      aidIdDocDataUrl = dataUrl;
+    });
+  });
+
+  aidBookPhotoUpload?.addEventListener("change", () => {
+    readFileAsDataUrl(aidBookPhotoUpload, (dataUrl) => {
+      aidBookPhotoDataUrl = dataUrl;
+    });
+  });
+
+  studentAidForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const studentName = document.getElementById("aidStudentName").value.trim();
+    const regNumber = document.getElementById("aidRegNumber").value.trim();
+    const studentPhone = document.getElementById("aidStudentPhone").value.trim();
+    const repaymentPlan = document.getElementById("aidRepaymentPlan").value;
+    const textbookTitle = document.getElementById("aidTextbookTitle").value.trim();
+    const textbookPrice = Number(document.getElementById("aidTextbookPrice").value) || 0;
+    const collateralItem = document.getElementById("aidCollateralItem").value;
+    const collateralDetails = document.getElementById("aidCollateralDetails").value.trim();
+    const guarantorName = document.getElementById("aidGuarantorName").value.trim();
+    const guarantorLodge = document.getElementById("aidGuarantorLodge").value.trim();
+    const guarantorPhone = document.getElementById("aidGuarantorPhone").value.trim();
+    const agreed = document.getElementById("aidTermsAgree").checked;
+
+    if (!agreed) return;
+
+    const newAidRequest = {
+      id: Date.now(),
+      status: "Pending",
+      submittedAt: new Date().toLocaleString(),
+      studentName,
+      regNumber,
+      studentPhone,
+      repaymentPlan,
+      textbookTitle,
+      textbookPrice,
+      installmentTotal: textbookPrice + AID_FEE,
+      collateralItem,
+      collateralDetails,
+      guarantorName,
+      guarantorLodge,
+      guarantorPhone,
+      idFileName: aidIdUpload?.files?.[0]?.name || "",
+      bookPhotoName: aidBookPhotoUpload?.files?.[0]?.name || "",
+    };
+
+    aidRequests.unshift(newAidRequest);
+    const saved = saveAidRequests();
+
+    renderAdminAidList();
+    studentAidForm.reset();
+    aidIdDocDataUrl = "";
+    aidBookPhotoDataUrl = "";
+    updateAidInstallmentSummary();
+
+    if (aidStatusMsg) {
+      aidStatusMsg.className = "aid-status-msg success";
+      aidStatusMsg.style.display = "block";
+      aidStatusMsg.textContent = saved
+        ? "Request sent to Admin for Student Aid approval! Status is currently Pending."
+        : "Request sent to Admin for this session.";
+    }
+  });
+
+  adminAidManageList?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-approve-aid], [data-reject-aid], [data-del-aid]");
+    if (!btn || !isAdminLoggedIn) return;
+
+    const id = Number(btn.dataset.approveAid || btn.dataset.rejectAid || btn.dataset.delAid);
+
+    if (btn.dataset.approveAid) {
+      aidRequests = aidRequests.map((r) => (r.id === id ? { ...r, status: "Approved" } : r));
+    } else if (btn.dataset.rejectAid) {
+      aidRequests = aidRequests.map((r) => (r.id === id ? { ...r, status: "Rejected" } : r));
+    } else if (btn.dataset.delAid) {
+      aidRequests = aidRequests.filter((r) => r.id !== id);
+    }
+
+    saveAidRequests();
+    renderAdminAidList();
   });
 
   // 3. SEE MORE / SEE LESS
@@ -536,8 +862,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // INITIALIZE PAGE STATE
   renderCampusNews(true);
   renderStudentBusinesses(true);
+  renderAdminAidList();
+  updateAidInstallmentSummary();
   resetPasscodeVisibility();
   syncAdminUI();
+
+  setInterval(updateAllLiveTimers, 1000);
 
   const hashId = window.location.hash.slice(1);
   const isValidSection = [...portalSections].some((sec) => sec.id === hashId);
