@@ -77,7 +77,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   function setupSearch(formId,inputId,clearId,emptyId,selector){const f=byId(formId),i=byId(inputId),c=byId(clearId),empty=byId(emptyId);if(!f||!i)return;const filter=()=>{const term=i.value.trim().toLowerCase();let count=0;document.querySelectorAll(selector).forEach(card=>{const show=(card.dataset.title+" "+card.textContent).toLowerCase().includes(term);card.style.display=show?"":"none";if(show)count++;});if(c)c.style.display=term?"block":"none";if(empty)empty.style.display=count?"none":"block";};f.addEventListener("submit",e=>{e.preventDefault();filter();});i.addEventListener("input",filter);c?.addEventListener("click",()=>{i.value="";filter();i.focus();});}
   setupSearch("newsSearchForm","newsSearchInput","clearNewsSearch","newsEmptyMsg","#news .news-card");setupSearch("businessSearchForm","businessSearchInput","clearBusinessSearch","businessEmptyMsg","#business .business-card");
   setInterval(()=>document.querySelectorAll("[data-countdown-for]").forEach(b=>{const v=b.dataset.countdownFor;if(expired(v)){if(b.dataset.countdownType==="news")fetchNews().catch(console.error);if(b.dataset.countdownType==="biz")fetchBusinesses().catch(console.error);}else b.innerHTML='<i class="bi bi-clock-history"></i> Disappears in: '+remaining(v);}),1000);
-  db.auth.onAuthStateChange(async()=>{await verifyAdmin();if(isAdminLoggedIn)fetchAid().catch(console.error);});
+  db.auth.onAuthStateChange(() => {
+    // Defer work outside the auth callback to avoid holding Supabase's auth lock.
+    setTimeout(async () => {
+      try {
+        await verifyAdmin();
+        if (isAdminLoggedIn) await fetchAid();
+      } catch (error) {
+        console.error("Unable to refresh JSA administrator session:", error);
+      }
+    }, 0);
+  });
   try{await verifyAdmin();await Promise.all([fetchNews(),fetchBusinesses()]);if(isAdminLoggedIn)await fetchAid();}catch(err){console.error("JSA initialization failed",err);alert("Unable to load JSA content. Check Supabase configuration and SQL migration.");}
   const hash=location.hash.slice(1);switchTab([...sections].some(s=>s.id===hash)?hash:"news");
 });
