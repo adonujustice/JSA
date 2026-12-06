@@ -78,6 +78,12 @@ drop policy if exists "Admins can delete aid requests" on public.student_aid_req
 create policy "Admins can delete aid requests" on public.student_aid_requests for delete to authenticated
 using(public.is_jsa_admin());
 
+-- SQL privileges complement RLS; RLS remains the row-level authorization boundary.
+grant select on public.campus_news, public.student_businesses to anon, authenticated;
+grant insert, update, delete on public.campus_news, public.student_businesses to authenticated;
+grant insert on public.student_aid_requests to anon, authenticated;
+grant select, update, delete on public.student_aid_requests to authenticated;
+
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('jsa-public-media','jsa-public-media',true,26214400,
 array['image/jpeg','image/png','image/webp','image/gif','application/pdf','video/mp4','video/webm'])
